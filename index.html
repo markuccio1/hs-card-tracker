@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hearthstone Memory Challenge</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="corner-points">
+      Points: <span id="cornerScoreText">0/10</span>
+    </div>
+    <main class="app">
+      <header class="header">
+        <h1>Hearthstone Memory Challenge</h1>
+        <p>10 rounds. See a card image and guess either its name or description.</p>
+      </header>
+
+      <section class="scoreboard">
+        <div class="stat">
+          <span class="label">Round</span>
+          <span id="roundText" class="value">0 / 10</span>
+        </div>
+        <div class="stat">
+          <span class="label">Score</span>
+          <span id="scoreText" class="value">0/10</span>
+        </div>
+        <div class="stat">
+          <span class="label">Streak</span>
+          <span id="streakText" class="value">0</span>
+        </div>
+      </section>
+
+      <section class="game-card">
+        <div class="prompt-row">
+          <span class="prompt-label">Guess the</span>
+          <strong id="promptType">Name</strong>
+        </div>
+        <div class="card-image-wrap">
+          <img id="cardImage" class="card-image" src="" alt="Hearthstone card art" />
+          <div id="nameMask" class="name-mask" aria-hidden="true"></div>
+        </div>
+
+        <form id="guessForm" class="guess-form">
+          <input
+            id="guessInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Type your guess..."
+            required
+          />
+          <button id="submitBtn" type="submit">Submit</button>
+          <button id="skipBtn" type="button">Skip</button>
+        </form>
+        <p id="questionTracker" class="question-tracker">Answered: 0 | Skipped: 0 | Completed: 0/10</p>
+        <p id="feedback" class="feedback"></p>
+      </section>
+
+      <section class="meta">
+        <h2>Achievements</h2>
+        <ul id="achievementsList"></ul>
+        <button id="newGameBtn" class="new-game-btn">Start New Game</button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

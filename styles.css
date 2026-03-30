@@ -1,0 +1,203 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #1f1636, #0f0a1d);
+  color: #f6f3ff;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.corner-points {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  background: rgba(18, 13, 33, 0.95);
+  border: 1px solid #6a54a4;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: #ffd670;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.header h1 {
+  margin-bottom: 4px;
+  color: #ffd670;
+}
+
+.header p {
+  margin-top: 0;
+  color: #d8d1eb;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.label {
+  display: block;
+  font-size: 12px;
+  color: #c6bbdf;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.game-card,
+.meta {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.prompt-row {
+  margin-bottom: 10px;
+  color: #e9e2fa;
+}
+
+#promptType {
+  color: #ffd670;
+}
+
+.card-image {
+  width: 256px;
+  height: 384px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #5f4a92;
+  display: block;
+  margin: 0 auto 16px auto;
+  background: #241b3f;
+}
+
+.card-image-wrap {
+  width: 256px;
+  margin: 0 auto 16px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.name-mask {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: calc(100% - 24px);
+  height: 88px;
+  border-radius: 22px;
+  background: #120d21;
+  border: 2px solid #6a54a4;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 3;
+  transform: translateY(-50%);
+}
+
+.card-image-wrap.hide-name .name-mask {
+  opacity: 1;
+}
+
+.guess-form {
+  display: flex;
+  gap: 10px;
+}
+
+.guess-form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #5f4a92;
+  background: #151029;
+  color: #fff;
+}
+
+.guess-form button,
+.new-game-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: #ffd670;
+  color: #23193f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guess-form button:hover,
+.new-game-btn:hover {
+  background: #ffcc4a;
+}
+
+.feedback {
+  min-height: 22px;
+  margin-top: 10px;
+  color: #efeaff;
+}
+
+.question-tracker {
+  margin-top: 10px;
+  color: #d8d1eb;
+  font-size: 14px;
+}
+
+#achievementsList {
+  padding-left: 18px;
+}
+
+#achievementsList li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 640px) {
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+
+  .guess-form {
+    flex-direction: column;
+  }
+
+  .card-image {
+    width: 100%;
+    max-width: 256px;
+    height: auto;
+  }
+
+  .card-image-wrap {
+    width: 100%;
+    max-width: 256px;
+  }
+
+  .corner-points {
+    top: 10px;
+    right: 10px;
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+}
